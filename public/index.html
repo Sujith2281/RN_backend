@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG Chat - Intelligent Document Q&A</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+    <!-- ===== AUTH PAGE ===== -->
+    <div id="authPage">
+        <div class="auth-wrapper">
+            <!-- LEFT SIDE - INFO & FEATURES -->
+            <div class="auth-info">
+                <div class="info-content">
+                    <div class="app-logo">📚</div>
+                    <h1 class="app-title">RAG Chat</h1>
+                    <p class="app-tagline">Intelligent Document Q&A</p>
+                    
+                    <div class="features-list">
+                        <div class="feature-item">
+                            <span class="feature-icon">📤</span>
+                            <div class="feature-details">
+                                <div class="feature-title">Upload Documents</div>
+                                <div class="feature-desc">Support for PDF and TXT files</div>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">🔍</span>
+                            <div class="feature-details">
+                                <div class="feature-title">Smart Search</div>
+                                <div class="feature-desc">Find relevant content instantly</div>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">💬</span>
+                            <div class="feature-details">
+                                <div class="feature-title">AI Powered</div>
+                                <div class="feature-desc">Get instant answers via chat</div>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">🔒</span>
+                            <div class="feature-details">
+                                <div class="feature-title">Secure & Private</div>
+                                <div class="feature-desc">Your data stays protected</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p class="info-description">
+                        Upload your PDF or TXT documents and ask questions about them. RAG Chat uses AI to understand your documents and provide accurate, contextual answers in real-time.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- RIGHT SIDE - LOGIN FORM -->
+            <div class="auth-container">
+                <div class="form-header">
+                    <h2 id="authTitle">Welcome Back</h2>
+                    <p id="authSubtitle">Login to your account</p>
+                </div>
+                
+                <div id="errorMessage" class="error-message"></div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="you@example.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+                
+                <button class="btn btn-primary" id="authBtn" onclick="handleLogin()">Login</button>
+                
+                <div class="divider">
+                    <span>or</span>
+                </div>
+                
+                <div class="toggle-auth">
+                    <p>New to RAG Chat? <a onclick="toggleAuthMode()">Create an account</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== DASHBOARD PAGE ===== -->
+    <div id="dashboardPage">
+        <!-- Header -->
+        <div class="header">
+            <h1>📚 RAG Chat</h1>
+            <div class="header-right">
+                <span class="user-email" id="userEmail"></span>
+                <button class="btn btn-logout" onclick="handleLogout()">Logout</button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-header">📄 Your Documents</div>
+                <div class="documents-list" id="documentsList"></div>
+                <div class="sidebar-footer">
+                    <button class="btn btn-upload" onclick="handleUpload()">+ Upload Document</button>
+                    <input type="file" id="fileInput" style="display: none;" accept=".pdf,.txt" onchange="uploadFile(event)">
+                </div>
+            </div>
+
+            <!-- Right Chat Area -->
+            <div class="chat-area">
+                <div class="chat-header" id="chatHeader">Select a document to start chatting</div>
+                <div class="chat-messages" id="chatMessages"></div>
+                <div class="chat-input-area" id="chatInputArea" style="display: none;">
+                    <input type="text" id="questionInput" placeholder="Ask a question about the document...">
+                    <button onclick="handleSendMessage()">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== LOADING OVERLAY ===== -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-box">
+            <div class="spinner"></div>
+            <div class="loading-text" id="loadingText">Loading...</div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
